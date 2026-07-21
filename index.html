@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Persiapan Semester 2</title>
+<style>
+  :root{
+    --bg:#F1E9DC;
+    --panel:#FAF5EB;
+    --panel-2:#F3EADA;
+    --border:rgba(90,74,58,0.14);
+    --border-strong:rgba(90,74,58,0.28);
+    --text:#4A3F32;
+    --text-2:#8C7A65;
+    --text-3:#AC9A83;
+    --gold:#B8863E;
+    --swe:#B37B63;
+    --ir:#6E8A96;
+    --dl:#93789A;
+    --ip:#6F8F72;
+    --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);
+    background-image:radial-gradient(circle at 1px 1px, rgba(90,74,58,0.05) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:44px 22px 70px;}
+  .header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:12px;padding-bottom:0;}
+  .eyebrow{font-family:var(--font-serif);font-style:italic;font-size:14px;letter-spacing:0.02em;color:var(--gold);margin:0 0 8px;}
+  h1{font-family:var(--font-serif);font-weight:400;font-size:32px;margin:0;color:var(--text);letter-spacing:-.01em;}
+  .flourish{border:none;height:1px;background:linear-gradient(to right, var(--border-strong), transparent 70%);margin:18px 0 32px;}
+  .progress-box{text-align:right;min-width:180px;}
+  .progress-num{font-family:var(--font-serif);font-size:34px;color:var(--gold);line-height:1;}
+  .progress-label{font-size:12.5px;color:var(--text-2);margin-top:4px;font-style:italic;}
+  .progress-track{width:180px;height:4px;background:var(--panel-2);border-radius:3px;margin-top:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--border);}
+  .progress-fill{height:100%;background:var(--gold);width:0%;transition:width .5s ease;}
+
+  .weeks-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:36px;}
+  .week-chip{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(90,74,58,0.06);}
+  .week-chip .wk-label{font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--gold);}
+  .week-chip .wk-theme{font-size:13px;color:var(--text-2);margin-top:5px;line-height:1.45;}
+
+  .course{background:var(--panel);border:1px solid var(--border);border-radius:16px;margin-bottom:16px;overflow:hidden;box-shadow:0 2px 8px rgba(90,74,58,0.06);}
+  .course-head{display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer;user-select:none;}
+  .course-tab{width:5px;align-self:stretch;border-radius:3px;flex-shrink:0;}
+  .course-title-wrap{flex:1;min-width:0;}
+  .course-title{font-family:var(--font-serif);font-size:19px;margin:0;color:var(--text);}
+  .course-sub{font-size:12.5px;color:var(--text-2);margin-top:3px;}
+  .course-pct{font-family:var(--font-serif);font-style:italic;font-size:14px;color:var(--text-2);white-space:nowrap;}
+  .chevron{transition:transform .2s ease;color:var(--text-3);font-size:12px;}
+  .course.open .chevron{transform:rotate(90deg);}
+  .course-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .course.open .course-body{max-height:3000px;}
+  .course-inner{padding:2px 22px 24px;border-top:1px solid var(--border);}
+
+  .week-block{margin-top:20px;}
+  .week-title{font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--gold);margin-bottom:9px;}
+  .task{display:flex;align-items:flex-start;gap:11px;padding:8px 0;border-bottom:1px solid var(--border);}
+  .task:last-child{border-bottom:none;}
+  .task input{margin-top:3px;width:15px;height:15px;flex-shrink:0;accent-color:var(--gold);cursor:pointer;}
+  .task label{font-size:14.5px;line-height:1.55;cursor:pointer;color:var(--text);}
+  .task.done label{color:var(--text-3);text-decoration:line-through;}
+
+  .research-box{margin-top:22px;background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;}
+  .research-title{font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--gold);margin-bottom:12px;}
+  .research-row{display:flex;gap:12px;margin-bottom:11px;font-size:13.5px;line-height:1.6;}
+  .research-row:last-child{margin-bottom:0;}
+  .research-row .k{flex-shrink:0;width:64px;color:var(--text-2);font-family:var(--font-serif);font-style:italic;font-size:13px;padding-top:1px;}
+  .research-row .v{color:var(--text);}
+
+  .footer-note{margin-top:26px;font-size:13px;color:var(--text-3);text-align:center;font-style:italic;font-family:var(--font-serif);}
+  .reset-btn{background:transparent;border:1px solid var(--border-strong);color:var(--text-2);font-size:12.5px;padding:7px 14px;border-radius:20px;cursor:pointer;font-family:var(--font-sans);}
+  .reset-btn:hover{border-color:var(--gold);color:var(--gold);}
+  .reset-wrap{text-align:center;margin-top:22px;}
+
+  @media (max-width:600px){
+    .weeks-strip{grid-template-columns:repeat(2,1fr);}
+    .header{align-items:flex-start;}
+    .progress-box{text-align:left;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div>
+      <p class="eyebrow">Sebulan libur, sebulan bersiap</p>
+      <h1>Dashboard persiapan semester 2</h1>
+    </div>
+    <div class="progress-box">
+      <div class="progress-num" id="pct">0%</div>
+      <div class="progress-label" id="pct-label">0 dari 0 tugas selesai</div>
+      <div class="progress-track"><div class="progress-fill" id="pct-fill"></div></div>
+    </div>
+  </div>
+  <hr class="flourish">
+
+  <div class="weeks-strip">
+    <div class="week-chip"><div class="wk-label">Minggu 1</div><div class="wk-theme">Refresh fondasi tiap mata kuliah</div></div>
+    <div class="week-chip"><div class="wk-label">Minggu 2</div><div class="wk-theme">Materi menengah &amp; praktik kecil</div></div>
+    <div class="week-chip"><div class="wk-label">Minggu 3</div><div class="wk-theme">Eksperimen &amp; bacaan mendalam</div></div>
+    <div class="week-chip"><div class="wk-label">Minggu 4</div><div class="wk-theme">Susun draf proposal riset</div></div>
+  </div>
+
+  <div id="courses"></div>
+
+  <div class="reset-wrap">
+    <button class="reset-btn" id="reset-btn">Reset semua centang</button>
+  </div>
+  <p class="footer-note">Progres tersimpan otomatis di perangkat ini, ter-update tiap kamu mencentang tugas.</p>
+
+</div>
+
+<script>
+const COURSES = [
+  {
+    id: 'swe',
+    color: 'var(--swe)',
+    name: 'Adv. Software Engineering',
+    sub: 'Arsitektur, requirements engineering, kualitas software',
+    weeks: [
+      ['Review pola arsitektur software: microservices, layered, hexagonal', 'Review metrik kualitas software & strategi testing (unit/integration/E2E)'],
+      ['Pelajari standar requirements engineering & format SRS (mis. IEEE 830)', 'Latihan baca ulang salah satu SRS Capstone dengan lensa rubrik penilaian'],
+      ['Pelajari model proses software: Agile/Scrum vs RUP/Waterfall', 'Susun mini studi kasus dari data grading SRS/SDD CP-252-A-3'],
+      ['Outline proposal riset: penilaian kualitas SRS berbasis LLM', 'Kumpulkan 5-10 paper terkait requirements engineering + NLP/LLM']
+    ],
+    research: {
+      rq: 'Seberapa akurat LLM menilai kelengkapan & kualitas dokumen SRS dibanding rubrik manual dosen?',
+      gap: 'Riset automasi grading dokumen software engineering masih minim, terutama untuk konteks requirements engineering.',
+      method: 'Bandingkan skor rubrik manual (data grading CP-252-A-3 yang sudah kamu punya) vs skor LLM pada dokumen SRS yang sama, uji korelasi & konsistensi.'
+    }
+  },
+  {
+    id: 'ir',
+    color: 'var(--ir)',
+    name: 'Adv. Information Retrieval',
+    sub: 'Retrieval klasik, dense retrieval, RAG',
+    weeks: [
+      ['Review IR klasik: TF-IDF, BM25, vector space model', 'Pelajari metrik evaluasi: precision@k, recall, MAP, nDCG'],
+      ['Pelajari dense retrieval & embedding (sentence-transformers)', 'Bandingkan sparse vs dense retrieval pada contoh query sederhana'],
+      ['Pelajari arsitektur RAG end-to-end (retriever + generator)', 'Coba bangun prototipe RAG kecil dengan korpus terbatas'],
+      ['Draf proposal riset: sistem RAG untuk AI Learning Assistant', 'Petakan koneksi ke paper UTAUT2/ISSM yang sedang berjalan']
+    ],
+    research: {
+      rq: 'Bagaimana rancangan sistem retrieval (RAG) yang efektif untuk AI Learning Assistant pada konten perkuliahan berbahasa Indonesia?',
+      gap: 'Riset adopsi AI Learning Assistant (UTAUT2/ISSM) belum banyak dikaitkan dengan desain teknis retrieval-nya sendiri.',
+      method: 'Bangun korpus materi kuliah, uji retriever dense vs sparse, evaluasi relevansi jawaban dengan precision@k dan penilaian manual.'
+    }
+  },
+  {
+    id: 'dl',
+    color: 'var(--dl)',
+    name: 'Adv. Deep Learning',
+    sub: 'Transformer, transfer learning, ViT medical imaging',
+    weeks: [
+      ['Review arsitektur Transformer & mekanisme attention secara mendalam', 'Review varian Transformer terbaru (ringkas, tidak perlu semua)'],
+      ['Pelajari self-supervised learning & strategi transfer learning', 'Baca ulang catatan fine-tuning ViT dari UAS Advanced ML'],
+      ['Coba ulang eksperimen ViT COVIDGR dengan augmentasi/preprocessing baru', 'Bandingkan hasil dengan baseline CNN (ResNet/EfficientNet)'],
+      ['Susun RQ & gap untuk proposal riset ViT vs CNN', 'Rancang metodologi evaluasi (accuracy, F1, AUC, uji signifikansi)']
+    ],
+    research: {
+      rq: 'Bagaimana performa Vision Transformer dibanding CNN dalam klasifikasi COVID-19 pada dataset X-ray terbatas (COVIDGR-1.0)?',
+      gap: 'Literatur masih CNN-sentris; ViT pada medical imaging dataset kecil jarang dibandingkan head-to-head dengan analisis interpretability.',
+      method: 'Fine-tuning ViT-B/16 vs baseline CNN pada COVIDGR-1.0, evaluasi accuracy/F1/AUC + analisis attention map vs Grad-CAM.'
+    }
+  },
+  {
+    id: 'ip',
+    color: 'var(--ip)',
+    name: 'Adv. Image Processing',
+    sub: 'Preprocessing citra medis, augmentasi, GAN',
+    weeks: [
+      ['Review fundamental image processing: filtering, edge detection, morfologi', 'Latihan implementasi filter dasar (Python/OpenCV)'],
+      ['Pelajari teknik preprocessing citra medis: CLAHE, normalisasi intensitas', 'Uji coba preprocessing pada sampel citra COVIDGR'],
+      ['Pelajari augmentasi berbasis GAN & teknik super-resolution', 'Bandingkan augmentasi klasik vs GAN pada dataset kecil'],
+      ['Integrasikan pipeline preprocessing ke eksperimen ViT COVIDGR', 'Dokumentasikan pipeline untuk bagian metodologi paper']
+    ],
+    research: {
+      rq: 'Bagaimana pengaruh teknik preprocessing citra (CLAHE, normalisasi, augmentasi) terhadap akurasi dan robustness model klasifikasi COVID-19?',
+      gap: 'Sebagian besar studi ViT/CNN medical imaging kurang membahas detail pipeline preprocessing sebagai variabel yang diuji secara sistematis.',
+      method: 'Uji beberapa varian pipeline preprocessing sebagai ablation study terhadap model dari mata kuliah Deep Learning, ukur perubahan akurasi & robustness.'
+    }
+  }
+];
+
+const STORAGE_KEY = 'study-progress-s2';
+let state = {};
+
+async function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    state = raw ? JSON.parse(raw) : {};
+  }catch(e){
+    state = {};
+  }
+}
+
+async function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){
+    console.error('Gagal menyimpan progres', e);
+  }
+}
+
+function render(){
+  const container = document.getElementById('courses');
+  container.innerHTML = '';
+  let totalTasks = 0, doneTasks = 0;
+
+  COURSES.forEach(course => {
+    const courseEl = document.createElement('div');
+    courseEl.className = 'course';
+    courseEl.id = 'card-' + course.id;
+
+    let courseTotal = 0, courseDone = 0;
+    course.weeks.forEach(w => w.forEach(() => courseTotal++));
+
+    const bodyWeeks = course.weeks.map((tasks, wi) => {
+      const taskRows = tasks.map((t, ti) => {
+        const id = course.id + '-w' + (wi+1) + '-' + ti;
+        totalTasks++;
+        const checked = !!state[id];
+        if(checked){ doneTasks++; courseDone++; }
+        return `<div class="task ${checked ? 'done' : ''}" data-id="${id}">
+          <input type="checkbox" id="${id}" ${checked ? 'checked' : ''}>
+          <label for="${id}">${t}</label>
+        </div>`;
+      }).join('');
+      return `<div class="week-block">
+        <div class="week-title">Minggu ${wi+1}</div>
+        ${taskRows}
+      </div>`;
+    }).join('');
+
+    courseEl.innerHTML = `
+      <div class="course-head" data-toggle="${course.id}">
+        <div class="course-tab" style="background:${course.color}"></div>
+        <div class="course-title-wrap">
+          <p class="course-title">${course.name}</p>
+          <p class="course-sub">${course.sub}</p>
+        </div>
+        <div class="course-pct" id="pct-${course.id}">${courseDone}/${courseTotal}</div>
+        <div class="chevron">&#9656;</div>
+      </div>
+      <div class="course-body">
+        <div class="course-inner">
+          ${bodyWeeks}
+          <div class="research-box">
+            <div class="research-title">Gambaran arah riset</div>
+            <div class="research-row"><span class="k">RQ</span><span class="v">${course.research.rq}</span></div>
+            <div class="research-row"><span class="k">Gap</span><span class="v">${course.research.gap}</span></div>
+            <div class="research-row"><span class="k">Metode</span><span class="v">${course.research.method}</span></div>
+          </div>
+        </div>
+      </div>
+    `;
+    container.appendChild(courseEl);
+  });
+
+  document.getElementById('pct-fill').style.width = totalTasks ? Math.round(doneTasks/totalTasks*100) + '%' : '0%';
+  document.getElementById('pct').textContent = (totalTasks ? Math.round(doneTasks/totalTasks*100) : 0) + '%';
+  document.getElementById('pct-label').textContent = doneTasks + ' dari ' + totalTasks + ' tugas selesai';
+
+  container.querySelectorAll('.course-head').forEach(head => {
+    head.addEventListener('click', () => {
+      head.closest('.course').classList.toggle('open');
+    });
+  });
+
+  container.querySelectorAll('.task input').forEach(cb => {
+    cb.addEventListener('change', async (e) => {
+      const id = e.target.id;
+      state[id] = e.target.checked;
+      await saveState();
+      render();
+      const card = document.getElementById('card-' + id.split('-')[0]);
+      if(card) card.classList.add('open');
+    });
+  });
+}
+
+document.getElementById('reset-btn').addEventListener('click', async () => {
+  state = {};
+  await saveState();
+  render();
+});
+
+(async () => {
+  await loadState();
+  render();
+  const first = document.querySelector('.course');
+  if(first) first.classList.add('open');
+})();
+</script>
+</body>
+</html>
